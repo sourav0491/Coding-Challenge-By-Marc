@@ -10,7 +10,7 @@ const {
   formatMyPermission,
 } = require("../../utils");
 const {
-  findUserByUsername,
+  findUserByUserName,
   invalidateRefreshToken,
   findUserByRefreshToken,
   getMenusByRoleId,
@@ -37,8 +37,7 @@ const login = async (username, passwordFromUser) => {
   const client = await db.connect();
   try {
     await client.query("BEGIN");
-
-    const user = await findUserByUsername(username, client);
+    const user = await findUserByUserName(username, client);
     if (!user) {
       throw new ApiError(400, "Invalid credential");
     }
@@ -51,6 +50,7 @@ const login = async (username, passwordFromUser) => {
       password: passwordFromDB,
       is_active,
     } = user;
+
     if (!is_active) {
       throw new ApiError(403, "Your account is disabled");
     }

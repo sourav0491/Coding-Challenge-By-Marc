@@ -1,7 +1,7 @@
 const { env } = require("./config");
 
 const cookieOptions = {
-  secure: true,
+  ...(env.APP_ENV !== "local" && { secure: true }),
   sameSite: "lax",
   domain: env.COOKIE_DOMAIN,
 };

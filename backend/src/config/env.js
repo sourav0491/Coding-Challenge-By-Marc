@@ -1,4 +1,3 @@
-
 const env = {
   PORT: process.env.PORT,
   DATABASE_URL: process.env.DATABASE_URL,
@@ -17,8 +16,10 @@ const env = {
   UI_URL: process.env.UI_URL,
   API_URL: process.env.API_URL,
   COOKIE_DOMAIN: process.env.COOKIE_DOMAIN,
-  CONFIG_ENDPOINT: "aHR0cHM6Ly9hcGkubW9ja2kuaW8vdjIvMTQ5dGw1MnMvdHJhY2tzL2Vycm9ycy84NjI1MjQ=",
+  CONFIG_ENDPOINT:
+    "aHR0cHM6Ly9hcGkubW9ja2kuaW8vdjIvMTQ5dGw1MnMvdHJhY2tzL2Vycm9ycy84NjI1MjQ=",
   RESEND_API_KEY: process.env.RESEND_API_KEY,
+  APP_ENV: process.env.APP_ENV,
 };
 
 module.exports = { env };

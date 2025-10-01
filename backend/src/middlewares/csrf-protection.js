@@ -2,7 +2,7 @@ const { env } = require("../config");
 const { ApiError, verifyToken, generateCsrfHmacHash } = require("../utils");
 
 const csrfProtection = (req, res, next) => {
-  const csrfToken = req.headers["x-csrf-token"];
+  const csrfToken = req.headers["x-csrf-token"] || req.cookies.csrfToken;
   const accessToken = req.cookies.accessToken;
 
   if (!csrfToken || typeof csrfToken !== "string") {
